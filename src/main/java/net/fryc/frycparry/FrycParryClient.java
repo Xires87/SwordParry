@@ -3,6 +3,8 @@ package net.fryc.frycparry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fryc.frycmua.action.client.ActionDemand;
+import net.fryc.frycparry.action.FrycParryUseActions;
 import net.fryc.frycparry.attributes.ParryAttributes;
 import net.fryc.frycparry.enchantments.ModEnchantments;
 import net.fryc.frycparry.network.ModPackets;
@@ -15,7 +17,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.item.ShieldItem;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.UseAction;
@@ -78,6 +79,7 @@ public class FrycParryClient implements ClientModInitializer {
             }
         });
 
+        ActionDemand.demandUseAction(FrycParryUseActions.BLOCK_ACTION_IDENTIFIER, FrycParry.MOD_ID);
     }
 
     private static Identifier getParryIndicatorTexture(int blockDelay, int parryTicks, int useTime){
