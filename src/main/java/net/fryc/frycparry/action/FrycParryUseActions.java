@@ -48,7 +48,8 @@ public class FrycParryUseActions {
             (itemStack, livingEntity) -> ((ParryItem) itemStack.getItem()).getParryAttributes().getMaxUseTimeParry(),
             itemStack -> UseAction.BLOCK,
             itemStack -> false,
-            (player, hand) -> !parryingIsNotPossible(player.getStackInHand(hand), player, hand)
+            (player, hand) -> !parryingIsNotPossible(player.getStackInHand(hand), player, hand),
+            ParryHelper::isItemParryEnabled
     );
 
     public static void registerFrycParryUseActions() {
